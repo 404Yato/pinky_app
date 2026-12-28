@@ -4,6 +4,10 @@ REST API backend for **Pinky App**, a personal collection management application
 
 The backend provides authentication, user-based data isolation, and inventory management for books and vinyl records. It also supports book quotes, collection organization, and item-specific metadata.
 
+For the separate, local-only MCP server, dependency installation, checks, and
+Docker development profile, see [MCP setup](docs/MCP.md). The MCP foundation has
+no library tools or OAuth yet; it is not ready for a public ChatGPT connection.
+
 ---
 
 ## Tech Stack
