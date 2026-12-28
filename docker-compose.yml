@@ -12,6 +12,34 @@ services:
       - "8000:8000"
     restart: unless-stopped
     
+  # Local transport foundation; enable explicitly with --profile mcp.
+  mcp:
+    profiles: [mcp]
+    build:
+      context: ./backend
+      args:
+        REQUIREMENTS_FILE: requirements-mcp.txt
+    image: pinky-mcp
+    env_file:
+      - ./.env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.development
+      DB_HOST: db
+      DB_PORT: "5432"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8001:8001"
+    command: ["python", "-m", "uvicorn", "mcp_server.server:app", "--host", "0.0.0.0", "--port", "8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/readyz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+
   db:
     image: postgres:17
     restart: unless-stopped
